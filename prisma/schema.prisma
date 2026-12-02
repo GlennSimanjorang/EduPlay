@@ -1,0 +1,133 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum SessionStatus {
+  LOBBY
+  IN_PROGRESS
+  FINISHED
+}
+
+enum RoundStatus {
+  WAITING_TO_START
+  ACTIVE
+  SPEAKING_BONUS
+  COMPLETED
+}
+
+enum GameMode {
+  SHARED_SCREEN
+  MULTI_DEVICE
+}
+
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
+}
+
+model GameSession {
+  id                   String            @id @default(cuid())
+  roomCode             String            @unique
+  gameMode             GameMode          @default(MULTI_DEVICE)
+  status               SessionStatus     @default(LOBBY)
+  roundStatus          RoundStatus       @default(WAITING_TO_START)
+  timerDuration        Int               @default(20)
+  questionsPerTeam     Int               @default(3)
+  speakingBonusEnabled Boolean           @default(true)
+  currentTeamIndex     Int               @default(0)
+  currentQuestionIndex Int               @default(0)
+  questionStartedAt    DateTime?
+  createdAt            DateTime          @default(now())
+  finishedAt           DateTime?
+  teams                Team[]
+  sessionQuestions     SessionQuestion[]
+  teamAnswers          TeamAnswer[]
+}
+
+model Team {
+  id               String            @id @default(cuid())
+  sessionId        String
+  name             String
+  avatar           String            @default("🐯")
+  totalScore       Int               @default(0)
+  position         Int
+  joinedAt         DateTime?
+  session          GameSession       @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  members          TeamMember[]
+  sessionQuestions SessionQuestion[]
+  teamAnswers      TeamAnswer[]
+
+  @@index([sessionId])
+}
+
+model TeamMember {
+  id          String       @id @default(cuid())
+  teamId      String
+  name        String
+  turnOrder   Int
+  team        Team         @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  teamAnswers TeamAnswer[]
+
+  @@index([teamId])
+}
+
+model Question {
+  id               Int               @id @default(autoincrement())
+  category         String
+  difficulty       Difficulty        @default(MEDIUM)
+  instruction      String
+  labels           Json
+  sentenceTemplate String
+  items            Json
+  isActive         Boolean           @default(true)
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  sessionQuestions SessionQuestion[]
+  teamAnswers      TeamAnswer[]
+
+  @@index([category])
+  @@index([difficulty])
+  @@index([isActive])
+}
+
+model SessionQuestion {
+  id            String      @id @default(cuid())
+  sessionId     String
+  teamId        String
+  questionId    Int
+  questionOrder Int
+  session       GameSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  team          Team        @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  question      Question    @relation(fields: [questionId], references: [id], onDelete: Restrict)
+
+  @@unique([sessionId, teamId, questionOrder])
+  @@index([sessionId, teamId])
+}
+
+model TeamAnswer {
+  id               String      @id @default(cuid())
+  sessionId        String
+  teamId           String
+  questionId       Int
+  representativeId String?
+  isCorrect        Boolean
+  timeRemaining    Int
+  answerScore      Int
+  timeBonus        Int
+  speakingBonus    Int         @default(0)
+  totalScore       Int
+  completedAt      DateTime    @default(now())
+  session          GameSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  team             Team        @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  question         Question    @relation(fields: [questionId], references: [id], onDelete: Restrict)
+  representative   TeamMember? @relation(fields: [representativeId], references: [id], onDelete: SetNull)
+
+  @@unique([sessionId, teamId, questionId])
+  @@index([sessionId])
+  @@index([teamId])
+}

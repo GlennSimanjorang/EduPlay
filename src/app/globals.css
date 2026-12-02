@@ -1,0 +1,383 @@
+@import "tailwindcss";
+
+/*
+  Superlative Relay: sports-day field, ink outlines, one loud moment (the podium).
+  Raised = you can press or drag it. Flat = it is just there.
+*/
+:root {
+  --ink: #1d1b4b;
+  --ink-soft: #4a4878;
+  --turf: #ddf1e1;
+  --paper: #ffffff;
+  --chalk: #f2f9ef;
+  --whistle: #ffc928;
+  --cone: #ff6a2b;
+  --field: #12803f;
+  --flag: #d62839;
+  --shark: #2459f0;
+  --eagle: #7a3ff2;
+  --stroke: 2.5px;
+}
+
+@theme inline {
+  --color-background: var(--turf);
+  --color-foreground: var(--ink);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-turf: var(--turf);
+  --color-paper: var(--paper);
+  --color-chalk: var(--chalk);
+  --color-whistle: var(--whistle);
+  --color-cone: var(--cone);
+  --color-field: var(--field);
+  --color-flag: var(--flag);
+  --color-shark: var(--shark);
+  --color-eagle: var(--eagle);
+
+  --color-tiger: #ff6a2b;
+  --color-tiger-tint: #ffe3d4;
+  --color-lion: #ffc928;
+  --color-lion-tint: #fff1bd;
+  --color-shark-tint: #dbe5ff;
+  --color-eagle-tint: #e7dcff;
+
+  --font-sans: var(--font-lexend), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-grandstander), ui-rounded, system-ui, sans-serif;
+}
+
+/* Re-tint the stock palettes so any leftover utility class stays on-system. */
+@theme {
+  --color-slate-50: #f6f6fa;
+  --color-slate-100: #eeeef5;
+  --color-slate-200: #dedde9;
+  --color-slate-300: #c3c2d6;
+  --color-slate-400: #9795b5;
+  --color-slate-500: #6b698f;
+  --color-slate-600: #4a4878;
+  --color-slate-700: #3d3b75;
+  --color-slate-800: #2b2963;
+  --color-slate-900: #1d1b4b;
+
+  --color-blue-50: #eaf0ff;
+  --color-blue-100: #dbe5ff;
+  --color-blue-200: #b3c7ff;
+  --color-blue-300: #86a5ff;
+  --color-blue-400: #5782ff;
+  --color-blue-500: #3a6af5;
+  --color-blue-600: #2459f0;
+  --color-blue-700: #1b46c4;
+  --color-blue-800: #16389a;
+  --color-blue-900: #122b73;
+
+  --color-indigo-50: #eaf0ff;
+  --color-indigo-100: #dbe5ff;
+  --color-indigo-200: #b3c7ff;
+  --color-indigo-300: #86a5ff;
+  --color-indigo-400: #5782ff;
+  --color-indigo-500: #3a6af5;
+  --color-indigo-600: #2459f0;
+  --color-indigo-700: #1b46c4;
+  --color-indigo-800: #16389a;
+  --color-indigo-900: #122b73;
+
+  --color-emerald-50: #e8f8ee;
+  --color-emerald-100: #c9efd7;
+  --color-emerald-200: #9be0b6;
+  --color-emerald-300: #62cb8d;
+  --color-emerald-400: #2fb066;
+  --color-emerald-500: #1a9a52;
+  --color-emerald-600: #12803f;
+  --color-emerald-700: #0f6a35;
+  --color-emerald-800: #0d542c;
+  --color-emerald-900: #0a4023;
+
+  --color-amber-50: #fff8dc;
+  --color-amber-100: #fff0b3;
+  --color-amber-200: #ffe480;
+  --color-amber-300: #ffd84f;
+  --color-amber-400: #ffc928;
+  --color-amber-500: #f0b400;
+  --color-amber-600: #c98f00;
+  --color-amber-700: #9a6c00;
+  --color-amber-800: #735100;
+  --color-amber-900: #4e3700;
+
+  --color-rose-50: #fff0f1;
+  --color-rose-100: #ffdde0;
+  --color-rose-200: #ffbfc5;
+  --color-rose-300: #ff95a0;
+  --color-rose-400: #f4617a;
+  --color-rose-500: #e8445b;
+  --color-rose-600: #d62839;
+  --color-rose-700: #b01e2f;
+  --color-rose-800: #8c1a28;
+  --color-rose-900: #6b1520;
+
+  --color-violet-50: #f4eeff;
+  --color-violet-100: #e6daff;
+  --color-violet-200: #cdb5ff;
+  --color-violet-300: #af88ff;
+  --color-violet-400: #9460f8;
+  --color-violet-500: #7a3ff2;
+  --color-violet-600: #6529d6;
+  --color-violet-700: #5120ab;
+  --color-violet-800: #3e1882;
+  --color-violet-900: #2c1260;
+}
+
+@layer base {
+  html {
+    background-color: var(--turf);
+  }
+
+  body {
+    background-color: var(--turf);
+    color: var(--ink);
+    font-family: var(--font-lexend), ui-sans-serif, system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-grandstander), ui-rounded, system-ui, sans-serif;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--whistle);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  /* Tailwind v4 resets buttons to the default arrow; restore the hand so they read as clickable. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="radio"],
+  [role="switch"],
+  summary {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: var(--font-grandstander), ui-rounded, system-ui, sans-serif;
+    letter-spacing: -0.01em;
+  }
+
+  .num {
+    font-family: var(--font-grandstander), ui-rounded, system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  /* Static container. */
+  .panel {
+    background-color: var(--paper);
+    border: var(--stroke) solid var(--ink);
+    border-radius: 22px;
+  }
+
+  /* Recessed well inside a panel. */
+  .well {
+    background-color: var(--chalk);
+    border: var(--stroke) solid var(--ink);
+    border-radius: 14px;
+  }
+
+  /* Legacy names, kept so untouched screens still match. */
+  .surface-card {
+    background-color: var(--paper);
+    border: var(--stroke) solid var(--ink);
+  }
+
+  /* Raised, pressable. */
+  .btn,
+  .btn-toy {
+    transition:
+      transform 90ms ease,
+      box-shadow 90ms ease,
+      background-color 120ms ease;
+  }
+  .btn-toy:active:not(:disabled) {
+    transform: translateY(2px);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    border: 3px solid var(--ink);
+    border-radius: 999px;
+    padding: 0.7rem 1.5rem;
+    font-family: var(--font-grandstander), ui-rounded, system-ui, sans-serif;
+    font-weight: 800;
+    font-size: 1.1875rem;
+    line-height: 1.1;
+    color: var(--ink);
+    background-color: var(--paper);
+    box-shadow: 0 4px 0 var(--ink);
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 0 var(--ink);
+    background-color: var(--chalk);
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--ink);
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background-color: var(--whistle);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background-color: #ffd24d;
+  }
+  .btn-go {
+    background-color: var(--field);
+    color: #fff;
+  }
+  .btn-go:hover:not(:disabled) {
+    background-color: #0f6a35;
+  }
+  .btn-danger {
+    background-color: var(--flag);
+    color: #fff;
+  }
+  .btn-danger:hover:not(:disabled) {
+    background-color: #b01e2f;
+  }
+  .btn-lg {
+    font-size: 1.5rem;
+    padding: 0.9rem 2.25rem;
+  }
+  .btn-sm {
+    font-size: 0.9375rem;
+    padding: 0.4rem 1rem;
+    border-width: 2.5px;
+    box-shadow: 0 3px 0 var(--ink);
+  }
+  .btn-sm:hover:not(:disabled) {
+    box-shadow: 0 4px 0 var(--ink);
+  }
+  .btn-sm:active:not(:disabled) {
+    transform: translateY(3px);
+  }
+
+  /* Text inputs. */
+  .field {
+    width: 100%;
+    background-color: var(--paper);
+    border: var(--stroke) solid var(--ink);
+    border-radius: 12px;
+    padding: 0.6rem 0.9rem;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .field::placeholder {
+    color: #8c8ab0;
+  }
+  .field:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+    background-color: #fffdf0;
+  }
+
+  .label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+
+  /* Ruler: tick marks that read as height. */
+  .ruler {
+    width: 30px;
+    border-right: var(--stroke) solid var(--ink);
+    background:
+      repeating-linear-gradient(to top, var(--ink) 0 2px, transparent 2px 64px) left bottom /
+        30px 100% no-repeat,
+      repeating-linear-gradient(to top, var(--ink) 0 2px, transparent 2px 16px) left bottom /
+        15px 100% no-repeat;
+  }
+
+  /* Tick overlay for the timer bar. */
+  .ticks {
+    background-image: repeating-linear-gradient(
+      to right,
+      rgba(29, 27, 75, 0.55) 0 2px,
+      transparent 2px 10%
+    );
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-8px) rotate(-2deg);
+  }
+  40% {
+    transform: translateX(8px) rotate(2deg);
+  }
+  60% {
+    transform: translateX(-6px) rotate(-1deg);
+  }
+  80% {
+    transform: translateX(6px) rotate(1deg);
+  }
+}
+
+.animate-shake {
+  animation: shake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* The one orchestrated moment: the home podium rises when the page opens. */
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.hero-step {
+  animation: rise 650ms cubic-bezier(0.2, 0.85, 0.25, 1) both;
+  animation-delay: calc(var(--i, 0) * 130ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-step,
+  .animate-shake {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
