@@ -26,6 +26,8 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    networks:
+      - backend
     restart: "no"
 
   app:
@@ -37,11 +39,21 @@ services:
     restart: unless-stopped
     environment:
       DATABASE_URL: postgresql://eduplay:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env.docker}@db:5432/eduplay?schema=public
-    ports:
-      - "${APP_PORT:-3000}:3000"
+    expose:
+      - "3000"
+    networks:
+      - backend
+      - caddy
     depends_on:
       migrate:
         condition: service_completed_successfully
+
+networks:
+  backend:
+    internal: true
+  caddy:
+    external: true
+    name: caddy
 
 volumes:
   postgres_data:
