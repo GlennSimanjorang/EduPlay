@@ -16,7 +16,7 @@ docker compose --env-file .env.docker run --rm migrate npx prisma db seed
 
 Run the seed command once for a new database. It syncs the starter questions; don't repeat it after teachers have edited questions.
 
-Configure the existing Caddy instance to route your hostname to `app:3000`:
+Configure the existing Caddy instance to route your hostname to `eduplay:3000`:
 
 ```caddyfile
 eduplay.example.com {
