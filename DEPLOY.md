@@ -20,10 +20,10 @@ Configure the existing Caddy instance to route your hostname to `app:3000`:
 
 ```caddyfile
 eduplay.example.com {
-    reverse_proxy app:3000
+    reverse_proxy eduplay:3000
 }
 ```
 
-Replace `eduplay.example.com` with your domain and point its DNS to the VPS. The app has no published host port; Caddy reaches it over the shared `caddy` network. Supabase hosts the database and its backups.
+Replace `eduplay.example.com` with your domain and point its DNS to the VPS. The app has no published host port; Caddy reaches its unique `eduplay:3000` alias over the shared `caddy` network. Supabase hosts the database and its backups.
 
 `NEXT_PUBLIC_TEACHER_PIN` is included in browser JavaScript, so it only hides the teacher UI; it is not server-side authentication.

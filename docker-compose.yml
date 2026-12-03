@@ -22,7 +22,9 @@ services:
     expose:
       - "3000"
     networks:
-      - caddy
+      caddy:
+        aliases:
+          - eduplay
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -31,4 +33,5 @@ networks:
   caddy:
     external: true
     name: caddy
+
 
