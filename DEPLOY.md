@@ -7,7 +7,7 @@ The existing Caddy container must be attached to a Docker network named `caddy`.
 cp .env.docker.example .env.docker
 ```
 
-Set a long alphanumeric `POSTGRES_PASSWORD` and a `NEXT_PUBLIC_TEACHER_PIN` in `.env.docker`, then start the app:
+In Supabase, open **Connect** and copy the **Session pooler** connection string for an IPv4-only VPS (or the direct connection string if the VPS supports IPv6). Put it in `DATABASE_URL` in `.env.docker`; URL-encode reserved characters in the password. Also set `NEXT_PUBLIC_TEACHER_PIN`, then start the app:
 
 ```sh
 docker compose --env-file .env.docker up -d --build
@@ -24,6 +24,6 @@ eduplay.example.com {
 }
 ```
 
-Replace `eduplay.example.com` with your domain and point its DNS to the VPS. The app has no published host port; Caddy reaches it over the shared `caddy` network. Back up the `postgres_data` volume regularly.
+Replace `eduplay.example.com` with your domain and point its DNS to the VPS. The app has no published host port; Caddy reaches it over the shared `caddy` network. Supabase hosts the database and its backups.
 
 `NEXT_PUBLIC_TEACHER_PIN` is included in browser JavaScript, so it only hides the teacher UI; it is not server-side authentication.

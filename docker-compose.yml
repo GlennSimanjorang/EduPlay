@@ -1,19 +1,4 @@
 services:
-  db:
-    image: postgres:16-alpine
-    restart: unless-stopped
-    environment:
-      POSTGRES_DB: eduplay
-      POSTGRES_USER: eduplay
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env.docker}
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U eduplay -d eduplay"]
-      interval: 5s
-      timeout: 5s
-      retries: 10
-
   migrate:
     build:
       context: .
@@ -22,12 +7,7 @@ services:
         NEXT_PUBLIC_TEACHER_PIN: ${NEXT_PUBLIC_TEACHER_PIN:-1234}
     command: ["npx", "prisma", "migrate", "deploy"]
     environment:
-      DATABASE_URL: postgresql://eduplay:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env.docker}@db:5432/eduplay?schema=public
-    depends_on:
-      db:
-        condition: service_healthy
-    networks:
-      - backend
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in .env.docker}
     restart: "no"
 
   app:
@@ -38,22 +18,17 @@ services:
         NEXT_PUBLIC_TEACHER_PIN: ${NEXT_PUBLIC_TEACHER_PIN:-1234}
     restart: unless-stopped
     environment:
-      DATABASE_URL: postgresql://eduplay:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env.docker}@db:5432/eduplay?schema=public
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in .env.docker}
     expose:
       - "3000"
     networks:
-      - backend
       - caddy
     depends_on:
       migrate:
         condition: service_completed_successfully
 
 networks:
-  backend:
-    internal: true
   caddy:
     external: true
     name: caddy
 
-volumes:
-  postgres_data:
