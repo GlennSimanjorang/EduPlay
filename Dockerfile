@@ -9,7 +9,7 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ARG NEXT_PUBLIC_TEACHER_PIN=1234
 ENV NEXT_PUBLIC_TEACHER_PIN=$NEXT_PUBLIC_TEACHER_PIN
-RUN npm run build
+RUN DATABASE_URL=postgresql://build:build@localhost:5432/build npm run build
 
 FROM node:22-alpine AS runner
 WORKDIR /app
