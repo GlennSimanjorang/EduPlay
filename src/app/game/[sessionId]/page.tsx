@@ -359,6 +359,7 @@ function GameplayContent() {
       });
 
       const data = await res.json();
+      if (typeof data.timeRemaining === "number") setTimeRemaining(data.timeRemaining);
 
       if (data.timedOut) {
         if (!timeoutSubmittedRef.current) {

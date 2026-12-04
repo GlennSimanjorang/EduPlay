@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 import {
   buildSuperlativeSentence,
   calculateAnswerScore,
-  calculateTimeRemaining,
+  calculatePenalizedTimeRemaining,
 } from "@/lib/game-logic";
 import {
   submitAnswerSchema,
@@ -73,9 +73,10 @@ export async function POST(request: NextRequest, context: RouteContext) {
         );
       }
 
-      const timeRemaining = calculateTimeRemaining(
+      const timeRemaining = calculatePenalizedTimeRemaining(
         session.questionStartedAt,
-        session.timerDuration
+        session.timerDuration,
+        session.timePenaltySeconds
       );
       if (timeRemaining <= 0) {
         return NextResponse.json(
@@ -101,7 +102,15 @@ export async function POST(request: NextRequest, context: RouteContext) {
       }
 
       const isCorrectSlot = targetItem.correctSlot === parsedCheck.data.slotIndex;
-      return NextResponse.json({ isCorrectSlot });
+      if (!isCorrectSlot) {
+        await prisma.gameSession.updateMany({
+          where: { id: sessionId, status: "IN_PROGRESS", roundStatus: "ACTIVE", currentQuestionIndex: session.currentQuestionIndex },
+          data: { timePenaltySeconds: { increment: 2 } },
+        });
+      }
+      const latest = await prisma.gameSession.findUnique({ where: { id: sessionId }, select: { timePenaltySeconds: true } });
+      const remaining = calculatePenalizedTimeRemaining(session.questionStartedAt, session.timerDuration, latest?.timePenaltySeconds ?? session.timePenaltySeconds);
+      return NextResponse.json({ isCorrectSlot, timeRemaining: remaining, timedOut: remaining <= 0 });
     }
 
     // Mode 2: Full answer submission or timeout
@@ -160,9 +169,10 @@ export async function POST(request: NextRequest, context: RouteContext) {
       );
     }
 
-    const timeRemaining = calculateTimeRemaining(
+    const timeRemaining = calculatePenalizedTimeRemaining(
       session.questionStartedAt,
-      session.timerDuration
+      session.timerDuration,
+      session.timePenaltySeconds
     );
 
     const items = allocated.question.items as unknown as QuestionItem[];

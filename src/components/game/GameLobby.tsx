@@ -27,11 +27,15 @@ const DEFAULT_TEAMS: TeamConfig[] = [
     avatar: "eagle",
     members: ["Student 1", "Student 2", "Student 3", "Student 4"],
   },
+  { name: "Team Alligator", avatar: "alligator", members: ["Student 1", "Student 2", "Student 3", "Student 4"] },
+  { name: "Team Alpaca", avatar: "alpaca", members: ["Student 1", "Student 2", "Student 3", "Student 4"] },
+  { name: "Team Fox", avatar: "fox", members: ["Student 1", "Student 2", "Student 3", "Student 4"] },
+  { name: "Team Penguin", avatar: "penguin", members: ["Student 1", "Student 2", "Student 3", "Student 4"] },
 ];
 
 const TIMER_OPTIONS = [15, 20, 30, 45];
-const QUESTION_OPTIONS = [1, 2, 3, 4, 5];
-const TEAM_COUNT_OPTIONS = [2, 3, 4];
+const QUESTION_OPTIONS = [1, 2, 3, 4, 5, 6, 7];
+const TEAM_COUNT_OPTIONS = [2, 3, 4, 5, 6, 7, 8];
 
 interface SegmentedProps<T extends number> {
   label: string;
@@ -126,7 +130,7 @@ export function GameLobby() {
   const [teamCount, setTeamCount] = useState(4);
   const [teams, setTeams] = useState<TeamConfig[]>(DEFAULT_TEAMS);
   const [timerDuration, setTimerDuration] = useState(20);
-  const [questionsPerTeam, setQuestionsPerTeam] = useState(3);
+  const [questionsPerTeam, setQuestionsPerTeam] = useState(7);
   const [speakingBonusEnabled, setSpeakingBonusEnabled] = useState(true);
   const [starting, setStarting] = useState(false);
   const [error, setError] = useState<string | null>(null);

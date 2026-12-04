@@ -65,6 +65,7 @@ export async function POST(_request: NextRequest, context: RouteContext) {
         currentQuestionIndex: nextQuestionIndex,
         roundStatus: "WAITING_TO_START",
         questionStartedAt: null,
+        timePenaltySeconds: 0,
       },
     });
 

@@ -1,0 +1,1 @@
+ALTER TABLE "GameSession" ADD COLUMN "timePenaltySeconds" INTEGER NOT NULL DEFAULT 0;

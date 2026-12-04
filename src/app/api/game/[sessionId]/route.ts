@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { calculateTimeRemaining } from "@/lib/game-logic";
+import { calculatePenalizedTimeRemaining } from "@/lib/game-logic";
 
 type RouteContext = {
   params: Promise<{ sessionId: string }>;
@@ -32,7 +32,7 @@ export async function GET(_request: NextRequest, context: RouteContext) {
 
     const timeRemaining =
       session.roundStatus === "ACTIVE"
-        ? calculateTimeRemaining(session.questionStartedAt, session.timerDuration)
+        ? calculatePenalizedTimeRemaining(session.questionStartedAt, session.timerDuration, session.timePenaltySeconds)
         : session.timerDuration;
 
     return NextResponse.json({

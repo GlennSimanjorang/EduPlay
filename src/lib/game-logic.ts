@@ -71,6 +71,15 @@ export function calculateTimeRemaining(
   return Math.max(0, timerDuration - Math.max(0, elapsedSeconds));
 }
 
+export function calculatePenalizedTimeRemaining(
+  questionStartedAt: Date | null,
+  timerDuration: number,
+  penaltySeconds: number,
+  now: Date = new Date()
+): number {
+  return Math.max(0, calculateTimeRemaining(questionStartedAt, timerDuration, now) - penaltySeconds);
+}
+
 export function calculateAnswerScore(
   isCorrect: boolean,
   timeRemaining: number

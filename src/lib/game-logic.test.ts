@@ -5,6 +5,7 @@ import test from "node:test";
 import { initialQuestions } from "../../prisma/question-bank";
 import {
   buildDifficultyBlueprint,
+  calculatePenalizedTimeRemaining,
   pickBalancedTeamQuestions,
   type QuestionPoolCandidate,
 } from "./game-logic";
@@ -81,6 +82,13 @@ test("the question bank rejects emoji-only item visuals", () => {
   });
 
   assert.equal(result.success, false);
+});
+
+test("each incorrect placement removes two seconds from the active player's remaining time", () => {
+  assert.equal(
+    calculatePenalizedTimeRemaining(new Date("2026-12-04T00:00:00Z"), 20, 2, new Date("2026-12-04T00:00:05Z")),
+    13
+  );
 });
 
 test("each team gets different questions with the same difficulty mix", () => {

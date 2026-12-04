@@ -58,7 +58,6 @@ export async function GET(request: NextRequest) {
         { status: 409 }
       );
     }
-
     return NextResponse.json({
       session: {
         id: session.id,
@@ -127,6 +126,9 @@ export async function POST(request: NextRequest) {
         { error: "This game has already started" },
         { status: 409 }
       );
+    }
+    if (session.teams.length >= 8) {
+      return NextResponse.json({ error: "This room already has 8 teams" }, { status: 409 });
     }
 
     const duplicateName = session.teams.some(

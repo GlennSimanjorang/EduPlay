@@ -85,9 +85,9 @@ export const createGameSchema = z
   .object({
     gameMode: z.enum(["SHARED_SCREEN", "MULTI_DEVICE"]).default("MULTI_DEVICE"),
     timerDuration: z.number().int().min(10).max(120).default(20),
-    questionsPerTeam: z.number().int().min(1).max(10).default(3),
+    questionsPerTeam: z.number().int().min(1).max(7).default(7),
     speakingBonusEnabled: z.boolean().default(true),
-    teams: z.array(teamInputSchema).max(4, "Maximum 4 teams are allowed").optional().default([]),
+    teams: z.array(teamInputSchema).max(8, "Maximum 8 teams are allowed").optional().default([]),
   })
   .superRefine((data, ctx) => {
     if (data.gameMode === "SHARED_SCREEN") {

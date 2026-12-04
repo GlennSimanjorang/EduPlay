@@ -42,6 +42,7 @@ model GameSession {
   currentTeamIndex     Int               @default(0)
   currentQuestionIndex Int               @default(0)
   questionStartedAt    DateTime?
+  timePenaltySeconds   Int               @default(0)
   createdAt            DateTime          @default(now())
   finishedAt           DateTime?
   teams                Team[]

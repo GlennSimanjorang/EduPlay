@@ -75,6 +75,7 @@ export async function POST(_request: NextRequest, context: RouteContext) {
         data: {
           roundStatus: "ACTIVE",
           questionStartedAt: now,
+          timePenaltySeconds: 0,
         },
       });
       return NextResponse.json({
